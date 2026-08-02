@@ -34,10 +34,15 @@ export function MobileBetSlipDrawer() {
           <button
             type="button"
             className="absolute inset-0 bg-black/70"
-            aria-label="Cerrar boleto"
+            aria-label="Cerrar fondo del boleto"
             onClick={() => setOpen(false)}
           />
-          <div className="drawer-enter absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-hidden rounded-t-[22px] border border-[#2a2a2a] bg-[#121212] shadow-2xl">
+          <div
+            className="drawer-enter absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-hidden rounded-t-[22px] border border-[#2a2a2a] bg-[#121212] shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Boleto de apuestas"
+          >
             <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-[#333]" />
             <div className="h-[min(88dvh,720px)]">
               <BetSlip compact onClose={() => setOpen(false)} />

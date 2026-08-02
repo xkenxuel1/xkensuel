@@ -24,12 +24,12 @@ export function ToastNotification() {
     <div
       role="status"
       aria-live="polite"
-      className="fade-in fixed left-1/2 z-[80] w-[min(92vw,420px)] -translate-x-1/2"
+      className="fade-in pointer-events-none fixed left-1/2 z-[80] w-[min(92vw,420px)] -translate-x-1/2 px-0"
       style={{
-        bottom: "calc(var(--bottom-nav-h) + var(--safe-bottom) + 16px)",
+        top: "calc(var(--header-h) + var(--safe-top) + 12px)",
       }}
     >
-      <div className="flex items-start gap-3 rounded-2xl border border-[#333] bg-[#1b1b1b] px-4 py-3 shadow-2xl lg:bottom-6">
+      <div className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#333] bg-[#1b1b1b] px-4 py-3 shadow-2xl">
         <Icon
           className={`mt-0.5 h-5 w-5 shrink-0 ${
             tone === "success"

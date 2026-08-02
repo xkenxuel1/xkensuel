@@ -63,7 +63,10 @@ export function EventCard({
       </Link>
 
       {market ? (
-        <div className="flex items-stretch gap-2">
+        <div
+          className="flex items-stretch gap-2"
+          onClick={(event) => event.stopPropagation()}
+        >
           {market.options.map((option) => (
             <OddsButton
               key={option.id}
