@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --carbon: #111111;
+  --dark: #242424;
+  --muted: #737373;
+  --soft: #d4d4d4;
+  --cream: #f5f5f0;
+  --background: #111111;
+  --foreground: #f5f5f0;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --header-h: 64px;
+  --bottom-nav-h: 72px;
+  --sidebar-w: 248px;
+  --slip-w: 340px;
+}
+
+@theme inline {
+  --color-carbon: var(--carbon);
+  --color-dark: var(--dark);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-cream: var(--cream);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-barlow);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--carbon);
+  color: var(--cream);
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1c1c1c 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #1a1a1a 0%, transparent 45%),
+    var(--carbon);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cream) 25%, transparent);
+  color: var(--cream);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2e transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 999px;
+}
+
+.app-max {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.surface {
+  background: linear-gradient(180deg, #1a1a1a 0%, #141414 100%);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.surface-soft {
+  background: linear-gradient(180deg, #171717 0%, #121212 100%);
+  border: 1px solid #262626;
+  border-radius: var(--radius-md);
+}
+
+.brand-mark {
+  font-family: var(--font-barlow), sans-serif;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.odds-pop {
+  animation: odds-pop 200ms ease;
+}
+
+@keyframes odds-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.drawer-enter {
+  animation: drawer-up 220ms ease;
+}
+
+@keyframes drawer-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 180ms ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.live-pulse {
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 12px);
+}
+
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 24px;
+  }
+}
